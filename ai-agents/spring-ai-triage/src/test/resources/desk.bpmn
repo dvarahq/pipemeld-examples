@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:camunda="http://camunda.org/schema/1.0/bpmn" targetNamespace="https://pipemeld.com/labs">
+  <process id="intake" isExecutable="true" camunda:historyTimeToLive="7">
+    <startEvent id="received"/>
+    <sequenceFlow id="triage" sourceRef="received" targetRef="check"/>
+    <exclusiveGateway id="check" default="manual"/>
+    <sequenceFlow id="missing" sourceRef="check" targetRef="clarify">
+      <conditionExpression xsi:type="tFormalExpression">${!hasDestination or !hasParcel}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="manual" sourceRef="check" targetRef="inspect"/>
+    <userTask id="clarify" name="Request missing details"/>
+    <userTask id="inspect" name="Review suggestion"/>
+  </process>
+</definitions>

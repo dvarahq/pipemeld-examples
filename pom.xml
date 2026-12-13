@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.pipemeld</groupId>
+  <artifactId>pipemeld-examples</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>process-automation/fluxnova-approval</module>
+    <module>integration/camel-retry</module>
+    <module>ai-agents/spring-ai-triage</module>
+  </modules>
+</project>

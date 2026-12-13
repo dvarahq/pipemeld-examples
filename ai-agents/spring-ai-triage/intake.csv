@@ -1,0 +1,13 @@
+case,first_blocker,minutes_to_route,minutes_to_ready,minutes_to_cutoff
+01,order,2,48,60
+02,destination,1,75,60
+03,order,3,110,120
+04,intent,12,20,60
+05,none,2,2,60
+06,order,1,74,60
+07,destination,7,83,90
+08,intent,18,25,60
+09,order,4,97,90
+10,order,2,40,60
+11,none,3,3,60
+12,destination,2,348,115

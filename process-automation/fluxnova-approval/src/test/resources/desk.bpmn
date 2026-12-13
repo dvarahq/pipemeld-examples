@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:camunda="http://camunda.org/schema/1.0/bpmn" targetNamespace="https://pipemeld.com/labs">
+  <process id="purchase" isExecutable="true" camunda:historyTimeToLive="7">
+    <startEvent id="start"/>
+    <sequenceFlow id="begin" sourceRef="start" targetRef="policy"/>
+    <exclusiveGateway id="policy" default="standard"/>
+    <sequenceFlow id="invalid" sourceRef="policy" targetRef="correct">
+      <conditionExpression xsi:type="tFormalExpression">${cents == null or cents le 0}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="stale" sourceRef="policy" targetRef="review">
+      <conditionExpression xsi:type="tFormalExpression">${decisionRevision != revision or (decision != 'approve' and decision != 'reject')}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="rejected" sourceRef="policy" targetRef="decline">
+      <conditionExpression xsi:type="tFormalExpression">${decision == 'reject'}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="enhanced" sourceRef="policy" targetRef="budget">
+      <conditionExpression xsi:type="tFormalExpression">${cents ge 500000}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="standard" sourceRef="policy" targetRef="notify"/>
+    <userTask id="correct" name="Correct amount"/>
+    <userTask id="review" name="Purchase review"/>
+    <userTask id="decline" name="Notify rejection"/>
+    <userTask id="budget" name="Confirm budget"/>
+    <userTask id="notify" name="Notify approval"/>
+  </process>
+</definitions>
